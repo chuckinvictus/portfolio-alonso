@@ -8,32 +8,51 @@
 }
 
 :root {
-  /* Light Mode — Neobrutalist palette */
-  --bg: #FFFBE6;
-  --bg-secondary: #FFF8CC;
-  --text: #1a1a1a;
-  --text-secondary: #3a3a3a;
-  --card-bg: #FFFBE6;
-  --black: #1a1a1a;
-  --white: #FFFBE6;
-  --pink: #FF6B9D;
-  --yellow: #FFE66D;
-  --blue: #4ECDC4;
-  --orange: #FF8A5C;
-  --purple: #C44DFF;
-  --green: #7BF178;
-  --red: #FF4444;
-  --lime: #CCFF00;
+  /* ── Light Mode Palette ── */
+  --bg:             #FFFBE6;
+  --bg-raised:      #FFF8CC;
+  --text:           #1a1a1a;
+  --text-muted:     #555;
+  --card-bg:        #FFFBE6;
+  --border-color:   #1a1a1a;
+  --shadow-color:   #1a1a1a;
 
-  /* Borders & Shadows */
-  --border: 3px solid var(--text);
-  --border-thick: 5px solid var(--text);
-  --shadow: 6px 6px 0 var(--text);
-  --shadow-lg: 10px 10px 0 var(--text);
-  --shadow-hover: 3px 3px 0 var(--text);
+  /* Accent colors */
+  --pink:    #FF6B9D;
+  --yellow:  #FFE66D;
+  --blue:    #4ECDC4;
+  --orange:  #FF8A5C;
+  --purple:  #C44DFF;
+  --green:   #7BF178;
+  --red:     #FF4444;
+  --lime:    #CCFF00;
+
+  /* Contact section */
+  --contact-bg:       var(--yellow);
+  --contact-text:     #1a1a1a;
+  --contact-muted:    #444;
+
+  /* Derived tokens */
+  --border:       3px solid var(--border-color);
+  --border-thick: 5px solid var(--border-color);
+  --shadow:       6px 6px 0   var(--shadow-color);
+  --shadow-lg:    10px 10px 0  var(--shadow-color);
+  --shadow-sm:    3px 3px 0   var(--shadow-color);
+
+  /* Skills section (always dark in light mode) */
+  --skills-bg:        #1a1a1a;
+  --skills-text:      #FFFBE6;
+  --skills-border:    #FFFBE6;
+  --skills-card-text: #1a1a1a;
+
+  /* Buttons */
+  --btn-primary-bg:   #1a1a1a;
+  --btn-primary-text: #FFFBE6;
+  --btn-bg:           #FFFBE6;
+  --btn-text:         #1a1a1a;
 
   /* Typography */
-  --font-mono: 'Space Mono', monospace;
+  --font-mono:    'Space Mono', monospace;
   --font-grotesk: 'Space Grotesk', sans-serif;
 
   /* Spacing */
@@ -41,64 +60,41 @@
 }
 
 /* ============================================
-   DARK MODE
+   DARK MODE — complete palette override
 ============================================ */
 [data-theme="dark"] {
-  --bg: #1a1a1a;
-  --bg-secondary: #2a2a2a;
-  --text: #f0f0e8;
-  --text-secondary: #c0c0b8;
-  --card-bg: #2a2a2a;
-  --black: #f0f0e8;
-  --white: #2a2a2a;
+  --bg:             #121212;
+  --bg-raised:      #1e1e1e;
+  --text:           #e8e8e0;
+  --text-muted:     #a0a098;
+  --card-bg:        #242424;
+  --border-color:   #e8e8e0;
+  --shadow-color:   rgba(0,0,0,0.5);
 
-  --border: 3px solid var(--text);
-  --border-thick: 5px solid var(--text);
-  --shadow: 6px 6px 0 var(--text);
-  --shadow-lg: 10px 10px 0 var(--text);
-  --shadow-hover: 3px 3px 0 var(--text);
-}
+  /* Accent colors — slightly softened for dark backgrounds */
+  --pink:    #FF7BAD;
+  --yellow:  #FFE66D;
+  --blue:    #5EE0D6;
+  --orange:  #FFA07A;
+  --purple:  #D06AFF;
+  --green:   #8FFF8A;
+  --lime:    #DDFF33;
 
-[data-theme="dark"] .skills {
-  background: #0d0d0d;
-}
+  /* Contact section */
+  --contact-bg:      #242424;
+  --contact-text:    #e8e8e0;
+  --contact-muted:   #a0a098;
 
-[data-theme="dark"] .skills .skill-card {
-  border-color: var(--text);
-}
+  /* Skills section */
+  --skills-bg:        #0a0a0a;
+  --skills-text:      #e8e8e0;
+  --skills-border:    #e8e8e0;
 
-[data-theme="dark"] .ticker {
-  background: #0d0d0d;
-}
-
-[data-theme="dark"] footer {
-  background: #0d0d0d;
-}
-
-[data-theme="dark"] .contact {
-  background: #332b00;
-}
-
-[data-theme="dark"] .hero-cta {
-  background: var(--text);
-  color: var(--bg);
-}
-
-[data-theme="dark"] .contact-btn.primary {
-  background: var(--text);
-  color: var(--bg);
-}
-
-[data-theme="dark"] .about-text strong {
-  background: rgba(255,230,109,0.25);
-}
-
-[data-theme="dark"] .info-item {
-  background: var(--bg);
-}
-
-[data-theme="dark"] .project-tags span {
-  background: var(--bg);
+  /* Buttons */
+  --btn-primary-bg:   var(--purple);
+  --btn-primary-text: #fff;
+  --btn-bg:           #2e2e2e;
+  --btn-text:         #e8e8e0;
 }
 
 /* ============================================
@@ -116,7 +112,7 @@ body {
   color: var(--text);
   overflow-x: hidden;
   cursor: default;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 ::selection {
@@ -160,7 +156,7 @@ img {
 
 .theme-toggle:hover {
   transform: translate(3px, 3px) scale(1.05);
-  box-shadow: var(--shadow-hover);
+  box-shadow: var(--shadow-sm);
 }
 
 .theme-toggle:active {
@@ -206,7 +202,7 @@ img {
   top: 0;
   left: 0;
   width: 100%;
-  background: var(--text);
+  background: #1a1a1a;
   color: var(--lime);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -214,9 +210,14 @@ img {
   text-transform: uppercase;
   overflow: hidden;
   z-index: 1000;
-  border-bottom: var(--border);
+  border-bottom: 3px solid #1a1a1a;
   padding: 6px 0;
-  transition: background-color 0.4s ease;
+  transition: background-color 0.35s ease;
+}
+
+[data-theme="dark"] .ticker {
+  background: #0a0a0a;
+  border-bottom-color: #333;
 }
 
 .ticker-track {
@@ -231,7 +232,7 @@ img {
 }
 
 @keyframes ticker-scroll {
-  0% { transform: translateX(0); }
+  0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
@@ -251,8 +252,8 @@ nav {
 nav a {
   display: block;
   background: var(--yellow);
-  border: var(--border);
-  box-shadow: var(--shadow-hover);
+  border: 3px solid #1a1a1a;
+  box-shadow: 3px 3px 0 #1a1a1a;
   padding: 8px 16px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -283,9 +284,9 @@ nav a:focus-visible {
   z-index: 1002;
   width: 48px;
   height: 48px;
-  border: var(--border);
+  border: 3px solid #1a1a1a;
   background: var(--yellow);
-  box-shadow: var(--shadow-hover);
+  box-shadow: 3px 3px 0 #1a1a1a;
   cursor: pointer;
   flex-direction: column;
   align-items: center;
@@ -300,7 +301,6 @@ nav a:focus-visible {
   height: 3px;
   background: #1a1a1a;
   transition: all 0.3s ease;
-  border-radius: 0;
 }
 
 .nav-toggle.active span:nth-child(1) {
@@ -343,6 +343,10 @@ nav a:focus-visible {
   animation: float-blob 6s ease-in-out infinite;
 }
 
+[data-theme="dark"] .hero::before {
+  opacity: 0.25;
+}
+
 .hero::after {
   content: '';
   position: absolute;
@@ -357,9 +361,13 @@ nav a:focus-visible {
   animation: float-blob 8s ease-in-out infinite reverse;
 }
 
+[data-theme="dark"] .hero::after {
+  opacity: 0.2;
+}
+
 @keyframes float-blob {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-30px) rotate(5deg); }
+  50%      { transform: translateY(-30px) rotate(5deg); }
 }
 
 .hero-content {
@@ -371,7 +379,7 @@ nav a:focus-visible {
 .hero-label {
   display: inline-block;
   background: var(--lime);
-  border: var(--border);
+  border: 3px solid #1a1a1a;
   padding: 6px 18px;
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -379,7 +387,7 @@ nav a:focus-visible {
   text-transform: uppercase;
   letter-spacing: 3px;
   margin-bottom: 24px;
-  box-shadow: var(--shadow-hover);
+  box-shadow: 3px 3px 0 #1a1a1a;
   color: #1a1a1a;
 }
 
@@ -395,9 +403,9 @@ nav a:focus-visible {
 .hero h1 .highlight {
   display: inline-block;
   background: var(--pink);
-  border: var(--border);
+  border: 3px solid #1a1a1a;
   padding: 0 12px;
-  box-shadow: var(--shadow);
+  box-shadow: 6px 6px 0 #1a1a1a;
   transform: rotate(-1deg);
   color: #1a1a1a;
 }
@@ -408,15 +416,15 @@ nav a:focus-visible {
   max-width: 600px;
   line-height: 1.7;
   margin-bottom: 40px;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .hero-cta {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  background: var(--text);
-  color: var(--bg);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   border: var(--border);
   padding: 18px 36px;
   font-family: var(--font-mono);
@@ -433,7 +441,7 @@ nav a:focus-visible {
   transform: translate(6px, 6px);
   box-shadow: none;
   background: var(--purple);
-  color: #FFFBE6;
+  color: #fff;
 }
 
 .hero-cta .arrow {
@@ -471,7 +479,7 @@ nav a:focus-visible {
 
 @keyframes bounce {
   0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(-12px); }
+  50%      { transform: translateX(-50%) translateY(-12px); }
 }
 
 /* ============================================
@@ -480,7 +488,7 @@ nav a:focus-visible {
 .divider {
   width: 100%;
   height: 4px;
-  background: var(--text);
+  background: var(--border-color);
   position: relative;
 }
 
@@ -494,16 +502,23 @@ nav a:focus-visible {
   padding: 0 20px;
   font-size: 1.2rem;
   letter-spacing: 8px;
-  transition: background-color 0.4s ease;
+  transition: background-color 0.35s ease;
+}
+
+.divider--skills {
+  background: var(--bg);
+}
+
+[data-theme="dark"] .divider--skills {
+  background: var(--bg);
 }
 
 /* ============================================
-   SECTION TAG
+   SECTION TAG (pill labels)
 ============================================ */
 .section-tag {
   display: inline-block;
-  background: var(--blue);
-  border: var(--border);
+  border: 3px solid #1a1a1a;
   padding: 6px 18px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -511,8 +526,39 @@ nav a:focus-visible {
   text-transform: uppercase;
   letter-spacing: 3px;
   margin-bottom: 16px;
-  box-shadow: var(--shadow-hover);
+  box-shadow: 3px 3px 0 #1a1a1a;
   color: #1a1a1a;
+}
+
+.section-tag--about   { background: var(--blue); }
+.section-tag--skills  { background: var(--purple); color: #fff; }
+.section-tag--work    { background: var(--orange); }
+.section-tag--contact { background: var(--pink); }
+
+/* Dark mode: give all tags vivid, color-matched borders so they pop */
+[data-theme="dark"] .section-tag {
+  border-color: rgba(0,0,0,0.3);
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.35);
+}
+
+[data-theme="dark"] .section-tag--about {
+  background: var(--blue);
+  color: #111;
+}
+
+[data-theme="dark"] .section-tag--skills {
+  background: var(--purple);
+  color: #fff;
+}
+
+[data-theme="dark"] .section-tag--work {
+  background: var(--orange);
+  color: #111;
+}
+
+[data-theme="dark"] .section-tag--contact {
+  background: var(--pink);
+  color: #111;
 }
 
 /* ============================================
@@ -538,14 +584,20 @@ nav a:focus-visible {
   font-size: 1.05rem;
   line-height: 1.8;
   max-width: 540px;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .about-text strong {
   background: var(--yellow);
-  padding: 0 4px;
-  border-bottom: 3px solid var(--text);
+  padding: 1px 5px;
+  border-bottom: 3px solid #1a1a1a;
   color: #1a1a1a;
+}
+
+[data-theme="dark"] .about-text strong {
+  background: #FFE66D;
+  color: #1a1a1a;
+  border-bottom-color: #FFE66D;
 }
 
 .about-card {
@@ -555,7 +607,7 @@ nav a:focus-visible {
   padding: 36px;
   position: relative;
   transform: rotate(2deg);
-  transition: transform 0.3s ease, background-color 0.4s ease;
+  transition: transform 0.3s ease, background-color 0.35s ease;
 }
 
 .about-card:hover {
@@ -567,7 +619,7 @@ nav a:focus-visible {
   top: -16px;
   right: -16px;
   background: var(--orange);
-  border: var(--border);
+  border: 3px solid #1a1a1a;
   border-radius: 50%;
   width: 72px;
   height: 72px;
@@ -576,7 +628,7 @@ nav a:focus-visible {
   justify-content: center;
   font-size: 1.8rem;
   transform: rotate(15deg);
-  box-shadow: var(--shadow-hover);
+  box-shadow: 3px 3px 0 #1a1a1a;
 }
 
 .info-grid {
@@ -588,8 +640,8 @@ nav a:focus-visible {
 .info-item {
   padding: 14px;
   border: var(--border);
-  background: var(--bg);
-  transition: background-color 0.4s ease;
+  background: var(--bg-raised);
+  transition: background-color 0.35s ease;
 }
 
 .info-item .label {
@@ -597,7 +649,7 @@ nav a:focus-visible {
   font-size: 0.6rem;
   text-transform: uppercase;
   letter-spacing: 2px;
-  opacity: 0.55;
+  color: var(--text-muted);
   margin-bottom: 4px;
 }
 
@@ -611,10 +663,10 @@ nav a:focus-visible {
 ============================================ */
 .skills {
   padding: var(--section-padding);
-  background: #1a1a1a;
-  color: #FFFBE6;
+  background: var(--skills-bg);
+  color: var(--skills-text);
   position: relative;
-  transition: background-color 0.4s ease;
+  transition: background-color 0.35s ease;
 }
 
 .skills h2 {
@@ -622,12 +674,12 @@ nav a:focus-visible {
   font-weight: 700;
   margin-bottom: 60px;
   letter-spacing: -2px;
-  color: #FFFBE6;
+  color: var(--skills-text);
 }
 
 .skills h2 .outline {
   color: transparent;
-  -webkit-text-stroke: 2px #FFFBE6;
+  -webkit-text-stroke: 2px var(--skills-text);
 }
 
 .skills-grid {
@@ -638,11 +690,12 @@ nav a:focus-visible {
 
 .skill-card {
   background: transparent;
-  border: 3px solid #FFFBE6;
+  border: 3px solid var(--skills-border);
   padding: 28px;
   position: relative;
   transition: all 0.2s ease;
   overflow: hidden;
+  color: var(--skills-text);
 }
 
 .skill-card::before {
@@ -698,7 +751,6 @@ nav a:focus-visible {
   font-size: 0.88rem;
   line-height: 1.6;
   opacity: 0.85;
-  color: #FFFBE6;
 }
 
 .skill-card:hover p {
@@ -724,7 +776,7 @@ nav a:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.9rem;
   margin-bottom: 60px;
-  opacity: 0.65;
+  color: var(--text-muted);
 }
 
 .projects-grid {
@@ -738,7 +790,7 @@ nav a:focus-visible {
   background: var(--card-bg);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
-  transition: all 0.2s ease, background-color 0.4s ease;
+  transition: all 0.2s ease, background-color 0.35s ease;
   position: relative;
 }
 
@@ -789,8 +841,7 @@ nav a:focus-visible {
   font-size: 0.88rem;
   line-height: 1.6;
   margin-bottom: 20px;
-  opacity: 0.75;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .project-tags {
@@ -801,7 +852,7 @@ nav a:focus-visible {
 
 .project-tags span {
   display: inline-block;
-  background: var(--bg);
+  background: var(--bg-raised);
   border: var(--border);
   padding: 4px 12px;
   font-family: var(--font-mono);
@@ -809,7 +860,7 @@ nav a:focus-visible {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
-  transition: background-color 0.4s ease;
+  transition: background-color 0.35s ease;
 }
 
 /* ============================================
@@ -817,10 +868,10 @@ nav a:focus-visible {
 ============================================ */
 .contact {
   padding: var(--section-padding);
-  background: var(--yellow);
+  background: var(--contact-bg);
   border-top: var(--border-thick);
   text-align: center;
-  transition: background-color 0.4s ease;
+  transition: background-color 0.35s ease;
 }
 
 .contact h2 {
@@ -828,7 +879,7 @@ nav a:focus-visible {
   font-weight: 700;
   margin-bottom: 16px;
   letter-spacing: -2px;
-  color: #1a1a1a;
+  color: var(--contact-text);
 }
 
 .contact-subtitle {
@@ -839,15 +890,7 @@ nav a:focus-visible {
   margin-left: auto;
   margin-right: auto;
   line-height: 1.7;
-  color: #333;
-}
-
-[data-theme="dark"] .contact h2 {
-  color: #FFFBE6;
-}
-
-[data-theme="dark"] .contact-subtitle {
-  color: #ccc;
+  color: var(--contact-muted);
 }
 
 .contact-links {
@@ -862,7 +905,7 @@ nav a:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--card-bg);
+  background: var(--btn-bg);
   border: var(--border-thick);
   box-shadow: var(--shadow);
   padding: 16px 32px;
@@ -873,7 +916,23 @@ nav a:focus-visible {
   letter-spacing: 2px;
   transition: all 0.15s ease;
   cursor: pointer;
+  color: var(--btn-text);
+}
+
+[data-theme="dark"] .contact-btn {
+  background: #2e2e2e;
+  color: #e8e8e0;
+  border-color: #e8e8e0;
+}
+
+[data-theme="dark"] .contact-btn.primary {
+  background: var(--pink);
   color: #1a1a1a;
+}
+
+[data-theme="dark"] .contact-btn.primary:hover {
+  background: var(--purple);
+  color: #fff;
 }
 
 .contact-btn:hover {
@@ -887,27 +946,13 @@ nav a:focus-visible {
 }
 
 .contact-btn.primary {
-  background: #1a1a1a;
-  color: #FFFBE6;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
 }
 
 .contact-btn.primary:hover {
   background: var(--purple);
-}
-
-[data-theme="dark"] .contact-btn {
-  color: #1a1a1a;
-  background: #FFFBE6;
-}
-
-[data-theme="dark"] .contact-btn.primary {
-  background: #FFFBE6;
-  color: #1a1a1a;
-}
-
-[data-theme="dark"] .contact-btn.primary:hover {
-  background: var(--purple);
-  color: #FFFBE6;
+  color: #fff;
 }
 
 .contact-btn .icon {
@@ -926,7 +971,11 @@ footer {
   justify-content: space-between;
   align-items: center;
   border-top: var(--border-thick);
-  transition: background-color 0.4s ease;
+  transition: background-color 0.35s ease;
+}
+
+[data-theme="dark"] footer {
+  background: #0a0a0a;
 }
 
 footer .made-with {
@@ -959,7 +1008,7 @@ footer .made-with {
   width: 12px;
   height: 12px;
   background: var(--pink);
-  border: 2px solid var(--text);
+  border: 2px solid var(--border-color);
   border-radius: 50%;
   position: fixed;
   pointer-events: none;
