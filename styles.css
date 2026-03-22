@@ -58,7 +58,7 @@
   --bg:             #121212;
   --bg-raised:      #1e1e1e;
   --text:           #e8e8e0;
-  --text-muted:     #a0a098;
+  --text-muted:     #bebeb4;
   --card-bg:        #242424;
   --border-color:   #e8e8e0;
   --shadow-color:   rgba(0,0,0,0.5);
@@ -491,6 +491,10 @@ img {
   color: var(--text-muted);
 }
 
+[data-theme="dark"] .hero-side-text span {
+  color: #cfcfc6;
+}
+
 .hero-label {
   display: inline-block;
   background: var(--lime);
@@ -532,6 +536,10 @@ img {
   line-height: 1.7;
   margin-bottom: 40px;
   color: var(--text-muted);
+}
+
+[data-theme="dark"] .hero-subtitle {
+  color: #cbcbc2;
 }
 
 .hero-cta {
@@ -923,17 +931,43 @@ img {
   justify-content: center;
   position: relative;
   border-bottom: var(--border-thick);
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
 }
 
-.project-banner--1 { background: var(--pink); }
-.project-banner--2 { background: var(--blue); }
-.project-banner--3 { background: var(--yellow); }
+.project-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.22));
+  pointer-events: none;
+}
+
+.project-banner--1 {
+  background-color: var(--pink);
+  background-image: url('https://alonsojimenez.is-a.dev/images/economy.jpg');
+}
+
+.project-banner--2 {
+  background-color: var(--blue);
+  background-image: url('https://alonsojimenez.is-a.dev/images/slime.jpg');
+}
+
+.project-banner--3 {
+  background-color: var(--yellow);
+  background-image: url('https://alonsojimenez.is-a.dev/images/tucan.jpg');
+}
+
 .project-banner--4 { background: var(--lime); }
 
 .project-icon {
   font-size: 3.5rem;
   color: #1a1a1a;
   opacity: 0.85;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .project-number {
@@ -947,6 +981,7 @@ img {
   letter-spacing: 1px;
   opacity: 0.5;
   color: #1a1a1a;
+  z-index: 1;
 }
 
 .project-body.card-body {
@@ -970,6 +1005,41 @@ img {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.project-link-btn {
+  border: var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 12px !important;
+  transition: all 0.15s ease;
+}
+
+.project-link-btn--primary {
+  background: var(--yellow) !important;
+  color: #1a1a1a !important;
+}
+
+.project-link-btn--secondary {
+  background: var(--blue) !important;
+  color: #1a1a1a !important;
+}
+
+.project-link-btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: none;
 }
 
 /* Badge Override */
@@ -1387,6 +1457,11 @@ footer .made-with {
 
   .project-body.card-body {
     padding: 20px;
+  }
+
+  .project-link-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   .contact-btn.custom-btn {
