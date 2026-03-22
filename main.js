@@ -1,25 +1,21 @@
-/* ============================================
-   main.js — Portfolio interactions & theme
-============================================ */
-
 (function () {
   'use strict';
 
   /* ------------------------------------------
      THEME TOGGLE (Dark / Light)
   ------------------------------------------ */
-  const themeToggle = document.getElementById('themeToggle');
-  const htmlEl = document.documentElement;
+  var themeToggle = document.getElementById('themeToggle');
+  var htmlEl = document.documentElement;
 
-  // Restore saved preference or respect OS preference
   function getPreferredTheme() {
-    const saved = localStorage.getItem('theme');
+    var saved = localStorage.getItem('theme');
     if (saved) return saved;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
   function applyTheme(theme) {
     htmlEl.setAttribute('data-theme', theme);
+    htmlEl.setAttribute('data-bs-theme', theme);
     localStorage.setItem('theme', theme);
     if (themeToggle) {
       themeToggle.setAttribute('aria-label',
@@ -32,12 +28,11 @@
 
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
-      const current = htmlEl.getAttribute('data-theme') || 'light';
+      var current = htmlEl.getAttribute('data-theme') || 'light';
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
   }
 
-  // Listen for OS theme changes
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
     if (!localStorage.getItem('theme')) {
       applyTheme(e.matches ? 'dark' : 'light');
@@ -45,27 +40,22 @@
   });
 
   /* ------------------------------------------
-     MOBILE NAVIGATION TOGGLE
+     BOOTSTRAP TOOLTIPS INITIALIZATION
   ------------------------------------------ */
-  const navToggle = document.getElementById('navToggle');
-  const nav = document.getElementById('mainNav');
+  var tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+  tooltipTriggerList.forEach(function (tooltipTriggerEl) {
+    new bootstrap.Tooltip(tooltipTriggerEl);
+  });
 
-  if (navToggle && nav) {
-    navToggle.addEventListener('click', function () {
-      navToggle.classList.toggle('active');
-      nav.classList.toggle('open');
-      const isOpen = nav.classList.contains('open');
-      navToggle.setAttribute('aria-expanded', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-
-    // Close nav when a link is clicked
-    nav.querySelectorAll('a').forEach(function (link) {
+  /* ------------------------------------------
+     CLOSE OFFCANVAS ON NAV LINK CLICK
+  ------------------------------------------ */
+  var offcanvasEl = document.getElementById('navOffcanvas');
+  if (offcanvasEl) {
+    var bsOffcanvas = bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl);
+    offcanvasEl.querySelectorAll('.nav-link').forEach(function (link) {
       link.addEventListener('click', function () {
-        navToggle.classList.remove('active');
-        nav.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        bsOffcanvas.hide();
       });
     });
   }
@@ -94,7 +84,6 @@
       observer.observe(el);
     });
   } else {
-    // If reduced motion, just show everything
     document.querySelectorAll('.reveal').forEach(function (el) {
       el.classList.add('visible');
     });
@@ -127,7 +116,7 @@
     });
 
     var interactiveEls = document.querySelectorAll(
-      'a, button, .hero-cta, .contact-btn, .project-card, .skill-card, nav a, .theme-toggle'
+      'a, button, .hero-cta, .contact-btn, .project-card, .skill-card, .nav-link, .theme-toggle, .accordion-button, .carousel-arrow'
     );
 
     interactiveEls.forEach(function (el) {
@@ -187,12 +176,16 @@
   }
 
   /* ------------------------------------------
-     RANDOMIZE ABOUT STICKER EMOJI
+     RANDOMIZE ABOUT STICKER ICON
   ------------------------------------------ */
-  var stickers = ['🚀', '💡', '⚡', '🔥', '✨', '🎯', '💎', '🌟'];
-  var stickerEl = document.querySelector('.about-card .sticker');
+  var stickerIcons = [
+    'ph-rocket-launch', 'ph-lightbulb', 'ph-lightning',
+    'ph-fire', 'ph-sparkle', 'ph-target', 'ph-diamond', 'ph-star-four'
+  ];
+  var stickerEl = document.querySelector('.about-card .sticker i');
   if (stickerEl) {
-    stickerEl.textContent = stickers[Math.floor(Math.random() * stickers.length)];
+    var randomIcon = stickerIcons[Math.floor(Math.random() * stickerIcons.length)];
+    stickerEl.className = 'ph-bold ' + randomIcon;
   }
 
 })();
